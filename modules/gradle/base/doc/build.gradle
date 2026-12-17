@@ -1,0 +1,7 @@
+plugins {
+    id "org.mifos.conventions.gradle.internal.plugin"
+}
+
+group = "org.mifos.conventions.gradle"
+
+description = "Mifos Initiative - Conventions - Gradle - Base - Doc"

@@ -1,0 +1,8 @@
+dependencies {
+    implementation platform("software.amazon.awssdk:bom:2.59.7")
+
+    constraints {
+        implementation "software.amazon.awssdk.crt:aws-crt:0.50.0"
+        implementation "software.amazon.awssdk.crt:aws-crt-android:0.50.0"
+    }
+}

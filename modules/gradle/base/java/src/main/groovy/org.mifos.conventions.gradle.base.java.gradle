@@ -8,8 +8,6 @@ plugins {
 }
 
 dependencies {
-    // implementation platform("org.mifos.conventions:mifos-conventions-gradle-base-bom:0.1.0-SNAPSHOT")
-
     implementation "com.fasterxml.uuid:java-uuid-generator"
     implementation "org.slf4j:slf4j-api"
     implementation "org.slf4j:log4j-over-slf4j"

@@ -6,7 +6,16 @@ group = "org.mifos.conventions.gradle"
 
 description = "Mifos Initiative - Conventions - Gradle - Base - Doc"
 
+tasks.sourcesJar.dependsOn.add(tasks.named("generateGitProperties").get())
+
 dependencies {
-    // types used in the doc convention plugin; the plugins themselves are provided by the "dependencies" module
-    compileOnly "org.asciidoctor.jvm.pdf:org.asciidoctor.jvm.pdf.gradle.plugin:5.2.0"
+    api project(":central-conventions-gradle-base-core")
+
+    implementation "org.asciidoctor.jvm:org.asciidoctor.jvm.gradle.plugin:5.2.0"
+    implementation "org.asciidoctor.jvm.diagram:org.asciidoctor.jvm.diagram.gradle.plugin:5.2.0"
+    implementation "org.asciidoctor.jvm.epub:org.asciidoctor.jvm.epub.gradle.plugin:5.2.0"
+    implementation "org.asciidoctor.jvm.gems:org.asciidoctor.jvm.gems.gradle.plugin:5.2.0"
+    implementation "org.asciidoctor.jvm.pdf:org.asciidoctor.jvm.pdf.gradle.plugin:5.2.0"
+    implementation "org.asciidoctor.jvm.revealjs:org.asciidoctor.jvm.revealjs.gradle.plugin:5.2.0"
+    implementation "org.asciidoctor.editorconfig:org.asciidoctor.editorconfig.gradle.plugin:5.2.0"
 }

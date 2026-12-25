@@ -13,8 +13,12 @@ repositories {
     }
 
     dependencies {
-        api platform("com.vaadin:vaadin-bom:25.3.5")
+        api platform("com.vaadin:vaadin-bom:25.4.1")
 
-        api "org.parttio:line-awesome:2.1.0"
+        constraints {
+            api "com.vaadin:vaadin-dev:25.4.1"
+
+            api "org.parttio:line-awesome:2.1.0"
+        }
     }
 }

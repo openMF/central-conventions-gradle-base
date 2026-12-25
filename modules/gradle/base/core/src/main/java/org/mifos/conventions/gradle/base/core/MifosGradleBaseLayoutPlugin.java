@@ -17,8 +17,11 @@ import org.gradle.api.publish.maven.MavenPublication;
 import org.gradle.api.publish.maven.plugins.MavenPublishPlugin;
 import org.mifos.conventions.gradle.base.core.extension.MifosGradleExtension;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.util.List;
+import java.util.Properties;
 
 import static java.util.Objects.requireNonNull;
 import static org.mifos.conventions.gradle.base.core.MifosGradleConstants.MIFOS_EMPTY;
@@ -50,7 +53,10 @@ public class MifosGradleBaseLayoutPlugin implements Plugin<Settings> {
 
         settings.getGradle().projectsLoaded(gradle -> {
             var rootProject = gradle.getRootProject();
+            var conventionsVersion = loadConventionsVersion();
             var mp = getMifosExtension().getProject();
+
+            rootProject.allprojects(p -> p.getExtensions().getExtraProperties().set("mifosConventionsVersion", conventionsVersion));
 
             rootProject.getPlugins().apply("org.mifos.conventions.gradle.base.core.root");
 
@@ -192,7 +198,17 @@ public class MifosGradleBaseLayoutPlugin implements Plugin<Settings> {
                     .using(dependencySubstitutions.module("io.github.rburgst:okhttp-digest:1.21"))
                     .because("okhttp-digest only version 1.21 is available on Maven Central. Old version was on JCenter, which asciidoctor-gradle-plugin depends on transitively through simplified-jruby-gradle-plugin via http-builder-ng-okhttp")));
         }));
+    }
 
-        settings.getBuildscript().getConfigurations().forEach(configuration -> configuration.getResolutionStrategy().force("org.eclipse.jgit:org.eclipse.jgit:6.10.1.202505221210-r"));
+    private static String loadConventionsVersion() {
+        var properties = new Properties();
+
+        try (var in = requireNonNull(MifosGradleBaseLayoutPlugin.class.getResourceAsStream("/mifos-conventions.properties"), "mifos-conventions.properties not found")) {
+            properties.load(in);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+
+        return requireNonNull(properties.getProperty("git.build.version"), "git.build.version is missing in mifos-conventions.properties");
     }
 }

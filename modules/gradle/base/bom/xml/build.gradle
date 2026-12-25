@@ -5,7 +5,9 @@ plugins {
 description = "Mifos Initiative - Conventions - Gradle - Base - BOM - XML"
 
 dependencies {
-    api "xerces:xercesImpl:2.12.2"
+    constraints {
+        api "xerces:xercesImpl:2.12.2"
 
-    api "xpp3:xpp3:1.1.4c"
+        api "xpp3:xpp3:1.1.4c"
+    }
 }

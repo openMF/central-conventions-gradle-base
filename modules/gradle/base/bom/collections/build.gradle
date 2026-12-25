@@ -5,8 +5,11 @@ plugins {
 description = "Mifos Initiative - Conventions - Gradle - Base - BOM - Collections"
 
 dependencies {
-    api "org.eclipse.collections:eclipse-collections-api:13.0.0"
-    api "org.eclipse.collections:eclipse-collections:13.0.0"
-    api "com.carrotsearch:hppc:0.13.0"
-    api "org.pcollections:pcollections:5.0.0"
+    constraints {
+        api "org.eclipse.collections:eclipse-collections-api:13.0.0"
+        api "org.eclipse.collections:eclipse-collections:13.0.0"
+        api "org.eclipse.collections:eclipse-collections-forkjoin:13.0.0"
+        api "com.carrotsearch:hppc:0.13.0"
+        api "org.pcollections:pcollections:5.0.0"
+    }
 }

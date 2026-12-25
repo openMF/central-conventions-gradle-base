@@ -1,20 +1,17 @@
+import org.asciidoctor.gradle.model5.core.pdfthemes.LocalThemeCollection
+import org.asciidoctor.gradle.model5.jvm.extensions.AsciidoctorjGenericExtension
+
 plugins {
     id "base"
     // id "maven-publish"
     id "org.mifos.conventions.gradle.base.core"
-    id "org.asciidoctor.jvm.convert.classic"
-    id "org.asciidoctor.jvm.pdf.classic"
-    id "org.asciidoctor.jvm.gems.classic"
-    id "org.asciidoctor.jvm.epub.classic"
-    id "org.asciidoctor.jvm.revealjs.classic"
-    id "org.asciidoctor.editorconfig.classic"
-}
-
-configurations {
-    asciidoctorExt {
-        description = "Asciidoctor Extensions"
-        canBeResolved = true
-    }
+    id "org.asciidoctor.jvm"
+    id "org.asciidoctor.jvm.diagram"
+    id "org.asciidoctor.jvm.pdf"
+    id "org.asciidoctor.jvm.gems"
+    id "org.asciidoctor.jvm.epub"
+    id "org.asciidoctor.jvm.revealjs"
+    id "org.asciidoctor.editorconfig"
 }
 
 repositories {
@@ -25,210 +22,223 @@ repositories {
     maven {
         url = uri("https://central.sonatype.com/repository/maven-snapshots")
     }
-}
-
-dependencies {
-    asciidoctorGems "rubygems:rouge:5.0.0"
+    ruby.gems()
 }
 
 // asciidoctorj 3.0.1 is built for JRuby 9.4; the YAML parser bundled with JRuby 10.1 rejects the font shims of
 // prawn-icon, so asciidoctor-pdf cannot load ("mapping values are not allowed here" in fa4/shims.yml)
-def asciidoctorJrubyVersion = "9.4.14.0"
+def asciidoctorJrubyVersion = "9.4.16.1"
 
-asciidoctorj {
-    requires = ["rouge"]
+def revealJsVersion = "6.0.2"
 
-    version = "3.0.1"
+// shared by all publications
+def asciidocAttributes = [
+    // "plantuml-config": "${rootDir}/.mifos/config/plantuml/themes/mifos-default-theme.puml",
+    "plantuml-config": "${rootDir}/.mifos/config/plantuml/themes/mifos-default-config.cfg",
+    "version": "${project.version}",
+    "generated": "${layout.buildDirectory.get()}/generated/asciidoc",
+    "imagesoutdir"  : "${layout.buildDirectory.get()}/docs/asciidoc/html/images",
+    "imagesdir"     : "${projectDir}/src/docs/asciidoc/en/images",
+    "diagramsdir": "${projectDir}/src/docs/asciidoc/en/diagrams",
+    "commondir": "${rootDir}/.mifos/config/asciidoc/pages",
+    // "webfonts": "Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CUbuntu+Mono:400",
+    "stylesdir": "${rootDir}/.mifos/config/asciidoc/stylesheets",
+    // TODO: cleanup admonitions background (lighter) and then enable again
+    // "stylesheet": "mifos-default.css",
+    "years": "2026",
+    "encoding": "utf-8",
+    "xrefstyle": "short",
+    "icons": "font",
+    "lang": "en",
+    "source-highlighter": "rouge",
+    "rootdir": "${rootDir}".toString(),
+    "baseurl": "https://mifos.org",
+    "revdate": java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneId.from(ZoneOffset.UTC)).format(Instant.now()),
+    "revnumber": "${project.version}",
+    "revremark": "Draft", // TODO: make this conditional
+    "branch": "unknown", // TODO: figure out how to retrieve this
+    "doctype": "book",
+    "compat-mode": "",
+    "media": "printer",
+    "compress": "",
+    "pdf-page-size": "A4",
+    "experimental": "",
+    "pdf-version": "1.7",
+    "page-layout": "base",
+    "toc": "left",
+    "toc-title": "Table of Contents",
+    "toclevels": "1",
+    // "sectnums": "",
+    "sectanchors": "",
+    "source-language": "java",
+    "linkattrs": "",
+    "hide-uri-scheme": "",
+    "data-uri": "",
+    "organization": "Mifos Initiative",
+    "phone": "+381-677xxxxxx",
+    "email": "info@mifos.org",
+    "checkedbox": "pass:normal[{startsb}&#10004;{endsb}]",
+    "table-stripes": "even",
+    "vgdir": "${findProperty("mifos.asciidoc.diagram.vg.dir")}",
+    "vg2svg": "${findProperty('mifos.asciidoc.diagram.vg.dir')}/vg2svg",
+    "vg2png": "${findProperty('mifos.asciidoc.diagram.vg.dir')}/vg2png",
+    "vl2vg": "${findProperty('mifos.asciidoc.diagram.vg.dir')}/vl2vg",
+    "vl2svg": "${findProperty('mifos.asciidoc.diagram.vg.dir')}/vl2svg",
+    "vl2png": "${findProperty('mifos.asciidoc.diagram.vg.dir')}/vl2png",
+]
 
-    attributes = [
-            // "plantuml-config": "${rootDir}/.mifos/config/plantuml/themes/mifos-default-theme.puml",
-            "plantuml-config": "${rootDir}/.mifos/config/plantuml/themes/mifos-default-config.cfg",
-            "version": "${project.version}",
-            "generated": "${layout.buildDirectory}/generated/asciidoc",
-            "imagesoutdir"  : "${projectDir}/build/docs/html/en/images",
-            "imagesdir"     : "${projectDir}/src/docs/asciidoc/en/images",
-            "diagramsdir": "${projectDir}/src/docs/asciidoc/en/diagrams",
-            "commondir": "${rootDir}/.mifos/config/asciidoc/pages",
-            // "webfonts": "Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CUbuntu+Mono:400",
-            "stylesdir": "${rootDir}/.mifos/config/asciidoc/stylesheets",
-            // TODO: cleanup admonitions background (lighter) and then enable again
-            // "stylesheet": "mifos-default.css",
-            "years": "2026",
-            "encoding": "utf-8",
-            "xrefstyle": "short",
-            "icons": "font",
-            "lang": "en",
-            "source-highlighter": "rouge",
-            "rootdir": "${rootDir}".toString(),
-            "baseurl": "https://mifos.org",
-            "revdate": java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneId.from(ZoneOffset.UTC)).format(Instant.now()),
-            "revnumber": "${project.version}",
-            "revremark": "Draft", // TODO: make this conditional
-            "branch": "unknown", // TODO: figure out how to retrieve this
-            "doctype": "book",
-            "compat-mode": "",
-            "media": "printer",
-            "compress": "",
-            "pdf-page-size": "A4",
-            "experimental": "",
-            "pdf-version": "1.7",
-            "page-layout": "base",
-            "toc": "left",
-            "toc-title": "Table of Contents",
-            "toclevels": "1",
-            // "sectnums": "",
-            "sectanchors": "",
-            "source-language": "java",
-            "linkattrs": "",
-            "hide-uri-scheme": "",
-            "data-uri": "",
-            "organization": "Mifos Initiative",
-            "phone": "+381-677xxxxxx",
-            "email": "info@mifos.org",
-            "checkedbox": "pass:normal[{startsb}&#10004;{endsb}]",
-            "table-stripes": "even",
-            "vgdir": "${findProperty("mifos.asciidoc.diagram.vg.dir")}",
-            "vg2svg": "${findProperty('mifos.asciidoc.diagram.vg.dir')}/vg2svg",
-            "vg2png": "${findProperty('mifos.asciidoc.diagram.vg.dir')}/vg2png",
-            "vl2vg": "${findProperty('mifos.asciidoc.diagram.vg.dir')}/vl2vg",
-            "vl2svg": "${findProperty('mifos.asciidoc.diagram.vg.dir')}/vl2svg",
-            "vl2png": "${findProperty('mifos.asciidoc.diagram.vg.dir')}/vl2png",
-    ]
-
-    // jrubyVersion = "10.1.2.0"
-    jrubyVersion = asciidoctorJrubyVersion
-
-    modules {
-        diagram.use()
-        // diagram.version "3.2.1"
-        pdf.use()
-        // pdf.version = "2.3.23"
-        epub.use()
-        // epub.version = "2.2.0"
-        // revealjs.use()
-    }
-
-    fatalWarnings ~/include file not found|missing callout|image to embed not found or not readable/
-    fatalWarnings missingIncludes()
+// Mermaid diagrams are rendered by the Mermaid CLI ("mmdc", npm package @mermaid-js/mermaid-cli); usually it is
+// installed in the same folder as the Vega tools. Without any of these properties "mmdc" is looked up in the PATH.
+def mermaidDir = findProperty("mifos.asciidoc.diagram.mermaid.dir") ?: findProperty("mifos.asciidoc.diagram.vg.dir")
+if (mermaidDir) {
+    asciidocAttributes["mmdc"] = "${mermaidDir}/mmdc".toString()
 }
 
-asciidoctor {
-    logDocuments = true
-
-    languages = ["en"]
-
-    baseDir = "${projectDir}/src/docs/asciidoc"
-    sourceDir = "${projectDir}/src/docs/asciidoc"
-    sources {
-        include "index.adoc"
-    }
-    outputDir = "build/docs/html"
-
-    logging.captureStandardError LogLevel.INFO
-}
-
-pdfThemes {
-    local "mifos-default", {
-        themeDir = "${rootDir}/.mifos/config/asciidoc/themes"
-    }
-    local "mifos-dummy", {
-        themeDir = "${rootDir}/.mifos/config/asciidoc/themes"
-    }
-}
-
-asciidoctorPdf {
-    logDocuments = true
-
-    languages = ["en"]
-
-    baseDir = "${projectDir}/src/docs/asciidoc"
-    sourceDir = "${projectDir}/src/docs/asciidoc"
-    sources {
-        include "index.adoc"
-    }
-    outputDir = "build/docs/pdf"
-
-    fontsDirs = ["${rootDir}/.mifos/config/asciidoc/fonts"]
-    theme = "mifos-default"
-
-    logging.captureStandardError LogLevel.INFO
-}
-
-asciidoctorEditorConfig {
-    destinationDir = "${projectDir}"
-}
-
-revealjs {
-    version = "6.0.2"
-
-    templateGitHub {
-        organisation = "hakimel"
-        repository = "reveal.js"
-        tag = "6.0.2"
-    }
-}
-
-asciidoctorRevealJs {
-    sourceDir = file("src/docs/asciidoc")
-    sources {
-        include "presentation.adoc"
-    }
-
-    revealjsOptions {
-        controls = true
-        slideNumber = "c/t"
-        transition = "slide"
-        theme = "white"
-        verticalCenter = true
-            pushToHistory = true
-    }
-
-    attributes = [
-        "revealjs_customtheme": "mifos-theme.css",
-        "revealjs_width": "1280",
-        "revealjs_height": "720",
-        "revealjs_margin": "0.05",
-        "revealjs_pdfSeparateFragments": "false",
-        "source-highlighter": "highlight.js",
-        "icons": "font"
-    ]
-
-    resources {
-        from(sourceDir) {
-            include "mifos-theme.css"
-            include "images/**"
+asciidocThemes {
+    pdfThemeCollections {
+        mifos(LocalThemeCollection) {
+            themeDir = "${rootDir}/.mifos/config/asciidoc/themes"
         }
     }
+    pdfThemes {
+        register("mifos-default") {
+            fromCollection "mifos"
+        }
+        register("mifos-dummy") {
+            fromCollection "mifos"
+        }
+    }
+}
+
+asciidoc {
+    toolchains {
+        asciidoctorj {
+            // useAsciidoctorj "3.0.1"
+            useJRuby asciidoctorJrubyVersion
+
+            asciidocExtensions {
+                named("diagram") {
+                    usePlantUml()
+                    useBatik()
+                    useSyntrax()
+                    useDitaa()
+                }
+                rouge(AsciidoctorjGenericExtension) {
+                    requires "rouge"
+                    useGem "rouge", "5.0.0"
+                }
+            }
+
+            registeredOutputFormatters {
+                named("pdf") {
+                    fontsDir = "${rootDir}/.mifos/config/asciidoc/fonts"
+                    useTheme "mifos-default"
+                }
+                named("revealjs") {
+                    revealjsOptions {
+                        controls = true
+                        slideNumber = "c/t"
+                        transition = "slide"
+                        verticalCenter = true
+                        pushToHistory = true
+                        // replaces the built-in theme
+                        customTheme {
+                            relativePath = "mifos-theme.css"
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    publications {
+        // tasks: asciidoctorHtml, asciidoctorPdf
+        main {
+            sourceSet {
+                sourceDir = "src/docs/asciidoc/en"
+                // includes in index.adoc are resolved against the base directory, which must be the "en" folder
+                baseDir.baseDirFollowsSourceDir()
+                sources {
+                    include "index.adoc"
+                }
+                resources {
+                    include "images/**"
+                }
+                attributes {
+                    addAll asciidocAttributes
+                }
+
+                fatalWarnings ~/missing callout|image to embed not found or not readable/
+                missingIncludesAreFatal()
+            }
+
+            output "asciidoctorj", "html"
+            output "asciidoctorj", "pdf"
+        }
+
+        // task: asciidoctorSlidesRevealjs
+        slides {
+            sourceSet {
+                sourceDir = "src/docs/asciidoc"
+                sources {
+                    include "presentation.adoc"
+                }
+                resources {
+                    include "mifos-theme.css"
+                    include "images/**"
+                }
+                attributes {
+                    addAll asciidocAttributes
+                    addAll([
+                        // the plugin does not bundle reveal.js anymore
+                        "revealjsdir": "https://cdn.jsdelivr.net/npm/reveal.js@${revealJsVersion}",
+                        "revealjs_width": "1280",
+                        "revealjs_height": "720",
+                        "revealjs_margin": "0.05",
+                        "revealjs_pdfSeparateFragments": "false",
+                        "source-highlighter": "highlight.js",
+                        "icons": "font"
+                    ])
+                }
+
+                fatalWarnings ~/missing callout|image to embed not found or not readable/
+                missingIncludesAreFatal()
+            }
+
+            output "asciidoctorj", "revealjs"
+        }
+    }
+}
+
+tasks.named("asciidoctorEditorConfig") {
+    // the attributes of the slides are added automatically, make sure that the shared ones win
+    attributes asciidocAttributes
 }
 
 tasks.register("asciidoctorZip", Zip) {
-    def projectName = project.provider { project.name }
-    def projectVersion = project.provider { project.version }
+    def projectName = project.name
+    def projectVersion = project.version.toString()
 
     group = "documentation"
     description = "Package Mifos Project Documentation Packaging"
-    archiveBaseName = "${projectName.get()}"
-    dependsOn = [asciidoctor, asciidoctorPdf]
+    archiveBaseName = projectName
+    dependsOn "asciidoctorHtml", "asciidoctorPdf"
 
-    into("${projectName.get()}-${projectVersion.get()}/html") {
-        from("${projectDir}/build/docs/html") {
-            include "**/*"
-            exclude "**/.asciidoctor"
-        }
+    into("${projectName}-${projectVersion}/html/en") {
+        from(layout.buildDirectory.dir("docs/asciidoc/html"))
     }
-    into("${projectName.get()}-${projectVersion.get()}/pdf") {
-        from("${projectDir}/build/docs/pdf") {
-            include "**/index.pdf"
-            exclude "**/.asciidoctor"
+    into("${projectName}-${projectVersion}/pdf/en") {
+        from(layout.buildDirectory.dir("docs/asciidoc/pdf")) {
+            include "index.pdf"
             rename {
-                "${projectName.get()}-${projectVersion.get()}.pdf"
+                "${projectName}-${projectVersion}.pdf"
             }
         }
     }
 }
 
-// TODO: enable when new asciidoc version is available and compatible with configuration caching
-// tasks.build.dependsOn = [asciidoctorZip] // , asciidoctorRevealJs , asciidoctorEditorConfig
+// TODO: the new plugin supports configuration caching, decide if the documentation should be part of every build
+// tasks.named("build") { dependsOn "asciidoctorZip" }
 
 /*
 publishing {
@@ -252,8 +262,9 @@ tasks.register("asciidocConfigCopy", Sync) {
     }
 }
 
-// also applies if a convention plugin or platform sets a newer JRuby later
-configurations.matching { it.name.startsWith('__$$asciidoctorj') }.configureEach {
+// useJRuby only covers the engine classpath; also pin JRuby if an output formatter or extension pulls it in, or if a
+// convention plugin or platform sets a newer version later
+configurations.matching { it.name.startsWith("asciidoctorj") }.configureEach {
     resolutionStrategy.eachDependency { details ->
         if (details.requested.group == "org.jruby" && details.requested.name in ["jruby", "jruby-complete"]) {
             details.useVersion asciidoctorJrubyVersion

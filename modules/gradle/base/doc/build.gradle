@@ -5,3 +5,8 @@ plugins {
 group = "org.mifos.conventions.gradle"
 
 description = "Mifos Initiative - Conventions - Gradle - Base - Doc"
+
+dependencies {
+    // types used in the doc convention plugin; the plugins themselves are provided by the "dependencies" module
+    compileOnly "org.asciidoctor.jvm.pdf:org.asciidoctor.jvm.pdf.gradle.plugin:5.2.0"
+}

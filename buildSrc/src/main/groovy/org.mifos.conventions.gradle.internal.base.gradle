@@ -2,6 +2,7 @@ plugins {
     id "base"
     id "maven-publish"
     id "io.github.ben-manes.versions"
+    id "com.gorylenko.gradle-git-properties"
     // id "org.owasp.dependencycheck"
     id "com.autonomousapps.dependency-analysis"
 }
@@ -22,6 +23,11 @@ repositories {
 
 group = "org.mifos.conventions.gradle"
 version = rootProject.version
+
+gitProperties {
+    gitPropertiesName = "mifos-conventions.properties"
+    keys = ["git.build.version", "git.branch", "git.commit.id", "git.commit.time"]
+}
 
 publishing {
     publications {

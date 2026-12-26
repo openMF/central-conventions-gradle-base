@@ -6,6 +6,8 @@ description = "Mifos Initiative - Conventions - Gradle - Base - Plugin"
 
 group = "org.mifos.conventions.gradle"
 
+tasks.sourcesJar.dependsOn.add(tasks.named("generateGitProperties").get())
+
 dependencies {
-    api project(":mifos-conventions-gradle-base-java")
+    api project(":central-conventions-gradle-base-java")
 }

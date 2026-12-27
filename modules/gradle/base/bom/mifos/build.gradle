@@ -1,0 +1,30 @@
+plugins {
+    id "org.mifos.conventions.gradle.internal.bom"
+}
+
+description = "Mifos Initiative - Conventions - Gradle - Base - BOM - Mifos"
+
+configurations {
+    mifosConfig {
+        description = "Mifos Shared Configurations"
+    }
+}
+
+dependencies {
+    constraints {
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-asciidoc:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-checkstyle:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-compose:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-docker:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-eclipse:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-env:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-jqassistant:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-jreleaser:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-licenses:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-localstack:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-lombok:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-plantuml:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-postgresql:0.1.0-SNAPSHOT:config@zip"
+        mifosConfig "org.mifos.conventions:central-conventions-gradle-config-spotbugs:0.1.0-SNAPSHOT:config@zip"
+    }
+}

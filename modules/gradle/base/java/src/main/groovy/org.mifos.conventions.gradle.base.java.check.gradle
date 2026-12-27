@@ -12,7 +12,6 @@ plugins {
     id "name.remal.sonarlint"
     id "org.checkerframework"
     id "org.openrewrite.rewrite"
-    id "org.jetbrains.qodana"
     id "com.cmgapps.licenses"
     id "io.github.usekylis.java-architecture-metrics"
     id "no.f12.code-navigator"
@@ -141,7 +140,7 @@ dependencies {
     // spotbugsPlugins "de.heidelberg.pvs.diego:1.0-SNAPSHOT"
 
     errorprone "com.uber.nullaway:nullaway:0.14.2"
-    errorprone "com.google.errorprone:error_prone_core:2.50.0"
+    errorprone "com.google.errorprone:error_prone_core:2.54.0"
     errorprone "jp.skypencil.errorprone.slf4j:errorprone-slf4j:0.1.29"
 
     rewrite platform("org.openrewrite.recipe:rewrite-recipe-bom:3.37.0") // last available on Maven Central
@@ -564,11 +563,6 @@ rewrite {
 //        }
 //    }
 //}
-
-qodana {
-    resultsPath = "${rootDir}/build/qodana/results"
-    cachePath = "${rootDir}/build/qodana/cache"
-}
 
 /*
 snyk {

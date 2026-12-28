@@ -16,7 +16,7 @@ configurations.all {
 }
 
 dependencies {
-    api "org.mifos.conventions.gradle:mifos-conventions-gradle-base-java:${mifosConventionsVersion}"
+    api "org.mifos.conventions.gradle:central-conventions-gradle-base-java:${mifosConventionsVersion}"
     implementation "commons-io:commons-io"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.apache.commons:commons-text"

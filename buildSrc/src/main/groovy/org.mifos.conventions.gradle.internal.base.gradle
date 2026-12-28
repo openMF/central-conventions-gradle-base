@@ -58,8 +58,8 @@ publishing {
                     }
                 }
                 scm {
-                    connection = "scm:git:git://github.com:openmf/mifos-conventions-gradle-base.git"
-                    developerConnection = "scm:git:ssh://github.com:openmf/mifos-conventions-gradle-base.git"
+                    connection = "scm:git:git://github.com:openmf/central-conventions-gradle-base.git"
+                    developerConnection = "scm:git:ssh://github.com:openmf/central-conventions-gradle-base.git"
                     url = "https://mifos.org"
                 }
             }

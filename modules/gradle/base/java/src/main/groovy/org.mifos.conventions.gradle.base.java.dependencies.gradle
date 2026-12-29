@@ -30,10 +30,10 @@ configurations.configureEach {
 dependencies {
     // default versions, always taken from the BOM that was released together with this plugin; annotation processors and
     // "developmentOnly" do not extend "implementation" and need their own import
-    implementation platform("org.mifos.conventions.gradle:mifos-conventions-gradle-base-bom:${mifosConventionsVersion}")
-    annotationProcessor platform("org.mifos.conventions.gradle:mifos-conventions-gradle-base-bom:${mifosConventionsVersion}")
-    testAnnotationProcessor platform("org.mifos.conventions.gradle:mifos-conventions-gradle-base-bom:${mifosConventionsVersion}")
-    developmentOnly platform("org.mifos.conventions.gradle:mifos-conventions-gradle-base-bom:${mifosConventionsVersion}")
+    implementation platform("org.mifos.conventions.gradle:central-conventions-gradle-base-bom:${mifosConventionsVersion}")
+    annotationProcessor platform("org.mifos.conventions.gradle:central-conventions-gradle-base-bom:${mifosConventionsVersion}")
+    testAnnotationProcessor platform("org.mifos.conventions.gradle:central-conventions-gradle-base-bom:${mifosConventionsVersion}")
+    developmentOnly platform("org.mifos.conventions.gradle:central-conventions-gradle-base-bom:${mifosConventionsVersion}")
 
     constraints {
         modules {

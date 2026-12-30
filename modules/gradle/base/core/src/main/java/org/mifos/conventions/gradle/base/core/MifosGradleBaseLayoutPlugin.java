@@ -197,6 +197,12 @@ public class MifosGradleBaseLayoutPlugin implements Plugin<Settings> {
             configuration.resolutionStrategy(resolutionStrategy -> resolutionStrategy.dependencySubstitution(dependencySubstitutions -> dependencySubstitutions.substitute(dependencySubstitutions.module("com.burgstaller:okhttp-digest:1.10"))
                     .using(dependencySubstitutions.module("io.github.rburgst:okhttp-digest:1.21"))
                     .because("okhttp-digest only version 1.21 is available on Maven Central. Old version was on JCenter, which asciidoctor-gradle-plugin depends on transitively through simplified-jruby-gradle-plugin via http-builder-ng-okhttp")));
+            configuration.resolutionStrategy(resolutionStrategy -> resolutionStrategy.eachDependency(dependencyResolveDetails -> {
+                if(dependencyResolveDetails.getRequested().getGroup().equals("io.swagger.core.v3")) {
+                    // NOTE: for OpenAPI Generator until they catch up
+                    dependencyResolveDetails.useVersion("2.2.56");
+                }
+            }));
         }));
     }
 

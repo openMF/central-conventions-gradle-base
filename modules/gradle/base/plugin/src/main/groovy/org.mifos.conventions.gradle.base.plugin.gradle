@@ -1,7 +1,7 @@
 plugins {
     id "org.mifos.conventions.gradle.base.core.java"
     id "org.mifos.conventions.gradle.base.java.check"
-    id "org.mifos.conventions.gradle.base.java.dependencies"
+    id "org.mifos.conventions.gradle.base.java.repositories"
     id "groovy-gradle-plugin"
     id "java-gradle-plugin"
     id "com.github.shalousun.smart-doc"
@@ -9,20 +9,33 @@ plugins {
 }
 
 // NOTE: necessary because of very outdated Groovy dependency on asciidoc plugin
-configurations.all {
+configurations.configureEach {
     exclude group: "org.codehaus.groovy", module: "groovy"
     exclude group: "org.codehaus.groovy", module: "groovy-nio"
     exclude group: "org.slf4j", module: "slf4j-simple"
 }
 
 dependencies {
-    compileOnly "org.mifos.conventions.gradle:central-conventions-gradle-base-java:${mifosConventionsVersion}"
+    // NOTE: has to be "api", consumers need these plugins and classes at runtime
+    api "org.mifos.conventions.gradle:central-conventions-gradle-base-java:${mifosConventionsVersion}"
+
+    // NOTE: platforms on "api", "implementation" or "runtimeOnly" are published and end up on the buildscript classpath of
+    // every consumer; only use small BOMs here that are needed for published dependencies, never the complete BOM
+    implementation platform("org.mifos.conventions.gradle:central-conventions-gradle-base-bom-commons:${mifosConventionsVersion}")
+    implementation platform("org.mifos.conventions.gradle:central-conventions-gradle-base-bom-json:${mifosConventionsVersion}")
+
     implementation "commons-io:commons-io"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.apache.commons:commons-text"
+
+    // not published, safe to use the BOM
+    compileOnly platform("org.mifos.conventions.gradle:central-conventions-gradle-base-bom-util:${mifosConventionsVersion}")
+    annotationProcessor platform("org.mifos.conventions.gradle:central-conventions-gradle-base-bom:${mifosConventionsVersion}")
+    testAnnotationProcessor platform("org.mifos.conventions.gradle:central-conventions-gradle-base-bom:${mifosConventionsVersion}")
+    testImplementation platform("org.mifos.conventions.gradle:central-conventions-gradle-base-bom:${mifosConventionsVersion}")
+
     compileOnly "org.projectlombok:lombok"
     annotationProcessor "org.projectlombok:lombok"
-
     testImplementation gradleTestKit()
     testImplementation "org.junit.jupiter:junit-jupiter"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
